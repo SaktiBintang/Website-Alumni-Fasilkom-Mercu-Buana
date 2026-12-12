@@ -12,9 +12,20 @@ export interface Alumni {
   featured?: boolean;
 }
 
+export type NewsTopic = "asosiasi" | "kampus" | "ai-bi-ds" | "pkm";
+
+export const newsTopics: { value: "all" | NewsTopic; label: string }[] = [
+  { value: "all", label: "Semua" },
+  { value: "asosiasi", label: "Asosiasi & Fakultas" },
+  { value: "kampus", label: "Kegiatan Kampus" },
+  { value: "ai-bi-ds", label: "AI, BI & Data Science" },
+  { value: "pkm", label: "Pekan Nasional Karya Mahasiswa" },
+];
+
 export interface NewsEvent {
   id: string;
   type: "berita" | "acara";
+  topic: NewsTopic;
   title: string;
   date: string;
   time?: string;
@@ -44,50 +55,10 @@ export interface FAQItem {
   category?: string;
 }
 
-export interface StatItem {
-  id: string;
-  value: number;
-  suffix: string;
-  label: string;
-  description: string;
-  iconName: string;
-}
+
 
 // 1. STATISTIK ALUMNI
-export const statsData: StatItem[] = [
-  {
-    id: "alumni-total",
-    value: 5850,
-    suffix: "+",
-    label: "Total Alumni Terdata",
-    description: "Lulusan Teknik Informatika & Sistem Informasi",
-    iconName: "Users",
-  },
-  {
-    id: "angkatan-total",
-    value: 30,
-    suffix: "+",
-    label: "Generasi Angkatan",
-    description: "Dari era awal hingga lulusan terkini 2025",
-    iconName: "GraduationCap",
-  },
-  {
-    id: "kota-total",
-    value: 52,
-    suffix: "+",
-    label: "Kota & Mancanegara",
-    description: "Tersebar di Indonesia, Singapura, Jepang, dll.",
-    iconName: "Globe2",
-  },
-  {
-    id: "mitra-total",
-    value: 190,
-    suffix: "+",
-    label: "Mitra Perusahaan & Startup",
-    description: "Kolaborasi karir, riset, dan rekrutmen talenta",
-    iconName: "Building2",
-  },
-];
+
 
 // 2. DIREKTORI ALUMNI
 export const alumniData: Alumni[] = [
@@ -197,6 +168,7 @@ export const alumniData: Alumni[] = [
 export const newsEventsData: NewsEvent[] = [
   {
     id: "ne-1",
+    topic: "asosiasi",
     type: "acara",
     category: "Reuni & Gathering",
     title: "Grand Gathering & Reuni Akbar 2026: Sinergi Alumni untuk Indonesia Emas",
@@ -220,6 +192,7 @@ export const newsEventsData: NewsEvent[] = [
   },
   {
     id: "ne-2",
+    topic: "ai-bi-ds",
     type: "berita",
     category: "Prestasi & Riset",
     title: "Alumni Fasilkom UMB Raih Penghargaan Innovation Award di Google Cloud Summit Asia Pasifik",
@@ -240,6 +213,7 @@ export const newsEventsData: NewsEvent[] = [
   },
   {
     id: "ne-3",
+    topic: "ai-bi-ds",
     type: "acara",
     category: "Workshop & Karir",
     title: "Tech Career Bootcamp & Masterclass: Mastering Generative AI in Production",
@@ -262,6 +236,7 @@ export const newsEventsData: NewsEvent[] = [
   },
   {
     id: "ne-4",
+    topic: "kampus",
     type: "berita",
     category: "Kolaborasi Kampus",
     title: "Program Magang Industri Bersama 30+ Tech Company Milik Alumni Resmi Dibuka",
@@ -281,6 +256,7 @@ export const newsEventsData: NewsEvent[] = [
   },
   {
     id: "ne-5",
+    topic: "asosiasi",
     type: "acara",
     category: "Olahraga & Komunitas",
     title: "Fasilkom Techno Cup: Turnamen Esports & Badminton Antar Lintas Angkatan",
@@ -302,6 +278,7 @@ export const newsEventsData: NewsEvent[] = [
   },
   {
     id: "ne-6",
+    topic: "kampus",
     type: "berita",
     category: "Sosial & Kemitraan",
     title: "Bakti Sosial Digital: Edukasi Literasi Keamanan Siber untuk 500 Siswa SMA/SMK",
@@ -317,6 +294,27 @@ export const newsEventsData: NewsEvent[] = [
       "12 Sekolah Mitra di DKI & Banten",
       "Pelatihan Praktis Anti-Phising",
       "Donasi Buku Pemrograman Pemula",
+    ],
+  },
+  {
+    id: "ne-7",
+    topic: "pkm",
+    type: "acara",
+    category: "Agenda Rutin Tahunan",
+    title: "Pekan Nasional Karya Mahasiswa: Showcase Talenta Mahasiswa Fasilkom",
+    date: "Agenda Rutin Tahunan",
+    author: "Fakultas Ilmu Komputer",
+    image: "https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=800&auto=format&fit=crop&q=80",
+    summary: "Agenda tahunan untuk memamerkan karya, inovasi, dan talenta mahasiswa Fasilkom di tingkat nasional, dengan keterlibatan alumni sebagai mentor dan juri.",
+    content: [
+      "Pekan Nasional Karya Mahasiswa merupakan agenda rutin tahunan sebagai wadah showcase karya dan talenta mahasiswa.",
+      "Alumni dapat berperan sebagai mentor, juri, maupun mitra industri yang membuka peluang magang dan karier bagi mahasiswa berprestasi.",
+      "Jadwal dan detail pelaksanaan setiap tahun akan diumumkan melalui kanal resmi fakultas dan IKA.",
+    ],
+    highlights: [
+      "Showcase karya & inovasi mahasiswa",
+      "Mentoring dan penjurian oleh alumni",
+      "Peluang magang & rekrutmen talenta",
     ],
   },
 ];

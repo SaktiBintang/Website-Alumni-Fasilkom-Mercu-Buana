@@ -56,7 +56,7 @@ export function CTA({ onOpenJoinModal }: CTAProps) {
                 >
                   Gabung Sekarang
                 </Button>
-                <a href="#direktori" className="w-full sm:w-auto">
+                <a href="/direktori" className="w-full sm:w-auto">
                   <Button
                     variant="outline"
                     size="lg"

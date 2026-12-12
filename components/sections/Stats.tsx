@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Users, GraduationCap, Globe2, Building2 } from "lucide-react";
-import { statsData } from "@/lib/data";
+import type { HomeStat } from "@/lib/stats";
 
 const iconMap: Record<string, React.ReactNode> = {
   Users: <Users className="w-7 h-7" />,
@@ -12,7 +12,7 @@ const iconMap: Record<string, React.ReactNode> = {
   Building2: <Building2 className="w-7 h-7" />,
 };
 
-function Counter({ targetValue, suffix }: { targetValue: number; suffix: string }) {
+function Counter({ targetValue }: { targetValue: number }) {
   const [count, setCount] = useState(0);
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -46,12 +46,25 @@ function Counter({ targetValue, suffix }: { targetValue: number; suffix: string 
   return (
     <span ref={ref} className="font-extrabold font-heading text-3xl sm:text-4xl lg:text-5xl tracking-tight text-white">
       {count.toLocaleString("id-ID")}
-      {suffix}
     </span>
   );
 }
 
 export function Stats() {
+  const [stats, setStats] = useState<HomeStat[] | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/stats")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((d) => !cancelled && setStats(d.stats))
+      .catch(() => !cancelled && setFailed(true));
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   return (
     <section id="statistik" className="relative -mt-8 sm:-mt-12 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="rounded-3xl bg-gradient-to-r from-blue-950 via-blue-900 to-slate-900 shadow-2xl border border-blue-800/40 p-6 sm:p-10 lg:p-12 relative overflow-hidden">
@@ -60,7 +73,14 @@ export function Stats() {
         <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative z-10">
-          {statsData.map((stat, idx) => (
+          {failed && (
+            <p className="col-span-full text-center text-sm text-slate-300">Statistik belum dapat dimuat saat ini.</p>
+          )}
+          {!stats && !failed &&
+            Array.from({ length: 4 }).map((_, i) => (
+              <div key={i} className="h-44 rounded-2xl bg-white/5 animate-pulse" />
+            ))}
+          {(stats ?? []).map((stat, idx) => (
             <motion.div
               key={stat.id}
               initial={{ opacity: 0, y: 20 }}
@@ -74,7 +94,7 @@ export function Stats() {
               </div>
 
               <div className="mb-1">
-                <Counter targetValue={stat.value} suffix={stat.suffix} />
+                <Counter targetValue={stat.value} />
               </div>
 
               <h3 className="text-base font-semibold text-blue-100 font-heading">

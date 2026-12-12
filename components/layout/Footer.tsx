@@ -35,7 +35,7 @@ export function Footer() {
   };
 
   return (
-    <footer id="kontak" className="bg-slate-950 text-slate-300 relative overflow-hidden border-t border-slate-800">
+    <footer className="bg-slate-950 text-slate-300 relative overflow-hidden border-t border-slate-800">
       {/* Decorative gradient blur background circles */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -45,7 +45,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 mb-12">
           {/* Col 1: Brand Info (4 cols) */}
           <div className="lg:col-span-4 space-y-4">
-            <Link href="#beranda" className="flex items-center gap-3 group inline-flex">
+            <Link href="/#beranda" className="flex items-center gap-3 group inline-flex">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-500 text-white flex items-center justify-center shadow-lg shadow-blue-500/20 shrink-0">
                 <GraduationCap className="w-6 h-6 transform group-hover:rotate-12 transition-transform" />
               </div>
@@ -123,32 +123,32 @@ export function Footer() {
             </h4>
             <ul className="space-y-2.5 text-sm">
               <li>
-                <a href="#beranda" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/#beranda" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Beranda
                 </a>
               </li>
               <li>
-                <a href="#tentang-kami" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/#tentang-kami" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Tentang Kami
                 </a>
               </li>
               <li>
-                <a href="#direktori" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/direktori" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Direktori Alumni
                 </a>
               </li>
               <li>
-                <a href="#berita-acara" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/#berita-acara" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Berita & Acara
                 </a>
               </li>
               <li>
-                <a href="#galeri" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/#galeri" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Galeri Foto
                 </a>
               </li>
               <li>
-                <a href="#faq" className="text-slate-400 hover:text-sky-400 transition-colors">
+                <a href="/#faq" className="text-slate-400 hover:text-sky-400 transition-colors">
                   Tanya Jawab (FAQ)
                 </a>
               </li>

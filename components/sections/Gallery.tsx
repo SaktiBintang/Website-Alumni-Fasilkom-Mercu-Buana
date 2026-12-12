@@ -8,8 +8,12 @@ import { Image as ImageIcon, ZoomIn, X, Calendar, Tag } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { galleryData, GalleryItem } from "@/lib/data";
 
+const categories = ["Semua", ...Array.from(new Set(galleryData.map((g) => g.category)))];
+
 export function Gallery() {
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryItem | null>(null);
+  const [cat, setCat] = useState("Semua");
+  const items = cat === "Semua" ? galleryData : galleryData.filter((g) => g.category === cat);
 
   return (
     <section id="galeri" className="py-24 sm:py-32 bg-slate-50 relative overflow-hidden">
@@ -17,15 +21,24 @@ export function Gallery() {
         <SectionHeading
           badge="Dokumentasi & Galeri"
           badgeIcon={<ImageIcon className="w-4 h-4" />}
-          title="Momen & Jejak"
-          titleHighlight="Kebersamaan Alumni"
-          description="Rangkuman dokumentasi visual pertemuan alumni, workshop teknologi, bakti sosial, dan momen berharga lainnya."
+          title="Kegiatan FASILKOM"
+          titleHighlight="Bersama Alumni"
+          description="Dokumentasi kegiatan Fakultas Ilmu Komputer bersama alumni: reuni, workshop teknologi, kemitraan, dan bakti sosial."
           align="center"
         />
 
+        <div className="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Filter kategori galeri">
+          {categories.map((c) => (
+            <button key={c} type="button" onClick={() => setCat(c)} aria-pressed={cat === c}
+              className={`px-4 py-1.5 rounded-full text-sm font-medium border transition-colors ${cat === c ? "bg-blue-600 text-white border-blue-600" : "bg-white text-slate-600 border-slate-200 hover:bg-slate-100"}`}>
+              {c}
+            </button>
+          ))}
+        </div>
+
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {galleryData.map((item, idx) => (
+          {items.map((item, idx) => (
             <motion.div
               key={item.id}
               initial={{ opacity: 0, y: 20 }}

@@ -11,6 +11,8 @@ import { NewsEvents } from "@/components/sections/NewsEvents";
 import { Gallery } from "@/components/sections/Gallery";
 import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
+import { InsightSummary } from "@/components/sections/InsightSummary";
+import { Contact } from "@/components/sections/Contact";
 import { JoinModal } from "@/components/ui/JoinModal";
 
 export default function Home() {
@@ -31,9 +33,11 @@ export default function Home() {
         <Stats />
         <About />
         <AlumniDirectory />
+        <InsightSummary />
         <NewsEvents />
         <Gallery />
         <FAQ />
+        <Contact />
         <CTA onOpenJoinModal={handleOpenJoinModal} />
       </main>
 

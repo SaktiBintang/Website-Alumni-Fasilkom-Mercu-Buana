@@ -20,7 +20,7 @@ import {
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { newsEventsData, NewsEvent } from "@/lib/data";
+import { newsEventsData, newsTopics, NewsEvent } from "@/lib/data";
 
 export function NewsEvents() {
   const [activeTab, setActiveTab] = useState<string>("all");
@@ -28,7 +28,7 @@ export function NewsEvents() {
 
   const filteredItems = newsEventsData.filter((item) => {
     if (activeTab === "all") return true;
-    return item.type === activeTab;
+    return item.topic === activeTab;
   });
 
   return (
@@ -51,26 +51,17 @@ export function NewsEvents() {
         >
           <Tabs.List
             aria-label="Filter kategori berita dan acara"
-            className="flex items-center gap-1.5 p-1.5 bg-slate-100/80 border border-slate-200/80 rounded-2xl mb-8"
+            className="flex flex-wrap justify-center items-center gap-1.5 p-1.5 bg-slate-100/80 border border-slate-200/80 rounded-2xl mb-8"
           >
-            <Tabs.Trigger
-              value="all"
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-200/50"
-            >
-              Semua Publikasi
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="berita"
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-200/50"
-            >
-              Kabar Berita
-            </Tabs.Trigger>
-            <Tabs.Trigger
-              value="acara"
-              className="px-5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-200/50"
-            >
-              Agenda Acara
-            </Tabs.Trigger>
+            {newsTopics.map((t) => (
+              <Tabs.Trigger
+                key={t.value}
+                value={t.value}
+                className="px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-all data-[state=active]:bg-white data-[state=active]:text-blue-700 data-[state=active]:shadow-sm data-[state=inactive]:text-slate-600 data-[state=inactive]:hover:bg-slate-200/50"
+              >
+                {t.label}
+              </Tabs.Trigger>
+            ))}
           </Tabs.List>
 
           {/* Cards Grid */}
@@ -282,3 +273,4 @@ export function NewsEvents() {
     </section>
   );
 }
+

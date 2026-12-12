@@ -2,6 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
+import { LogIn, LogOut, UserCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -19,13 +22,19 @@ import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
 
 interface NavbarProps {
-  onOpenJoinModal: () => void;
+  onOpenJoinModal?: () => void;
 }
+
+type SessionUser = { nim: string; nama: string } | null;
+
+const shortName = (n: string) => n.trim().split(/\s+/).slice(0, 2).join(" ");
 
 const navLinks = [
   { name: "Beranda", href: "#beranda" },
   { name: "Tentang Kami", href: "#tentang-kami" },
-  { name: "Direktori", href: "#direktori" },
+  { name: "Direktori", href: "/direktori" },
+  { name: "Insight", href: "/insight" },
+  { name: "Repository", href: "/repository" },
   { name: "Berita & Acara", href: "#berita-acara" },
   { name: "Galeri", href: "#galeri" },
   { name: "FAQ", href: "#faq" },
@@ -33,6 +42,30 @@ const navLinks = [
 ];
 
 export function Navbar({ onOpenJoinModal }: NavbarProps) {
+  const pathname = usePathname();
+  const router = useRouter();
+  const [sessionUser, setSessionUser] = useState<SessionUser>(null);
+  const resolve = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/auth/me", { cache: "no-store" })
+      .then((r) => r.json())
+      .then((d) => !cancelled && setSessionUser(d.user))
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [pathname]);
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    setSessionUser(null);
+    setMobileMenuOpen(false);
+    router.push("/");
+    router.refresh();
+  }
+
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("beranda");
@@ -79,7 +112,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
           {/* Brand Logo */}
           <Link
-            href="#beranda"
+            href={resolve("#beranda")}
             className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
           >
             <div
@@ -118,13 +151,16 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
           {/* Desktop Navigation Links */}
           <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
             {navLinks.map((link) => {
-              const isActive = activeSection === link.href.replace("#", "");
+              const isActive =
+                link.href.startsWith("/") && !link.href.startsWith("/#")
+                  ? pathname.startsWith(link.href)
+                  : pathname === "/" && activeSection === link.href.replace("#", "");
               return (
                 <a
                   key={link.name}
-                  href={link.href}
+                  href={resolve(link.href)}
                   className={cn(
-                    "px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 relative",
+                    "px-2.5 xl:px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 relative",
                     isActive
                       ? "text-blue-600 font-semibold bg-blue-50/80"
                       : scrolled
@@ -147,6 +183,34 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
 
           {/* Right Action CTA Button */}
           <div className="hidden sm:flex items-center gap-3">
+            {sessionUser ? (
+              <DropdownMenu.Root>
+                <DropdownMenu.Trigger asChild>
+                  <button className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                    <UserCircle className="w-5 h-5 text-blue-600" />
+                    <span className="max-w-[140px] truncate">{shortName(sessionUser.nama)}</span>
+                  </button>
+                </DropdownMenu.Trigger>
+                <DropdownMenu.Portal>
+                  <DropdownMenu.Content align="end" sideOffset={8} className="z-50 min-w-[200px] rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+                    <div className="px-3 py-2 text-xs text-slate-400">NIM {sessionUser.nim}</div>
+                    <DropdownMenu.Item asChild>
+                      <Link href="/profil/edit" className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 outline-none data-[highlighted]:bg-slate-100">
+                        <UserCircle className="w-4 h-4" /> Profil Saya
+                      </Link>
+                    </DropdownMenu.Item>
+                    <DropdownMenu.Item onSelect={logout} className="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 outline-none data-[highlighted]:bg-red-50">
+                      <LogOut className="w-4 h-4" /> Keluar
+                    </DropdownMenu.Item>
+                  </DropdownMenu.Content>
+                </DropdownMenu.Portal>
+              </DropdownMenu.Root>
+            ) : (
+              <Link href="/login" className="flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+                <LogIn className="w-4 h-4" /> Login Alumni
+              </Link>
+            )}
+            {onOpenJoinModal && !sessionUser && (
             <Button
               variant="primary"
               size="md"
@@ -156,6 +220,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
             >
               Gabung Sekarang
             </Button>
+            )}
           </div>
 
           {/* Mobile Menu Trigger button */}
@@ -236,7 +301,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                       {navLinks.map((link) => (
                         <a
                           key={link.name}
-                          href={link.href}
+                          href={resolve(link.href)}
                           onClick={() => setMobileMenuOpen(false)}
                           className={cn(
                             "flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium transition-all",
@@ -254,6 +319,23 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
 
                   {/* Mobile Drawer Bottom Actions */}
                   <div className="pt-6 border-t border-slate-100 space-y-4">
+                    {sessionUser ? (
+                      <div className="space-y-2">
+                        <p className="text-sm font-semibold text-slate-800 truncate">{sessionUser.nama}</p>
+                        <p className="text-xs text-slate-400">NIM {sessionUser.nim}</p>
+                        <Link href="/profil/edit" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-medium text-slate-700">
+                          <UserCircle className="w-4 h-4" /> Profil Saya
+                        </Link>
+                        <button onClick={logout} className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 py-2.5 text-sm font-medium text-red-600">
+                          <LogOut className="w-4 h-4" /> Keluar
+                        </button>
+                      </div>
+                    ) : (
+                      <Link href="/login" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 rounded-xl border border-blue-200 py-2.5 text-sm font-semibold text-blue-700">
+                        <LogIn className="w-4 h-4" /> Login Alumni
+                      </Link>
+                    )}
+                    {onOpenJoinModal && !sessionUser && (
                     <Button
                       variant="primary"
                       size="lg"
@@ -261,11 +343,12 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                       icon={<UserPlus className="w-5 h-5" />}
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        onOpenJoinModal();
+                        onOpenJoinModal?.();
                       }}
                     >
                       Gabung Sekarang
                     </Button>
+                    )}
 
                     <div className="p-3.5 bg-slate-50 rounded-2xl border border-slate-100 text-xs text-slate-600 space-y-1.5">
                       <p className="font-semibold text-slate-800">Sekretariat IKA Fasilkom UMB</p>

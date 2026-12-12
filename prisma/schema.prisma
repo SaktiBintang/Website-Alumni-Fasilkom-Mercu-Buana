@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ALUMNI
+  ADMIN
+}
+
+model User {
+  id                String        @id @default(cuid())
+  nim               String        @unique
+  passwordHash      String
+  role              Role          @default(ALUMNI)
+  isDefaultPassword Boolean       @default(true)
+  createdAt         DateTime      @default(now())
+  profile           AlumniProfile?
+  datasets          DatasetRepository[]
+}
+
+model AlumniProfile {
+  id              String   @id @default(cuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  namaLengkap     String // terkunci (tidak dapat diubah alumni)
+  fotoUrl         String? // default null
+  linkedinUrl     String?
+  profesi         String?
+  jabatan         String?
+  institusi       String?
+  domainPekerjaan String?
+  bio             String?
+  updatedAt       DateTime @updatedAt
+  educations      AlumniEducation[]
+}
+
+model AlumniEducation {
+  id             String        @id @default(cuid())
+  alumniId       String
+  alumni         AlumniProfile @relation(fields: [alumniId], references: [id], onDelete: Cascade)
+  jenjang        String        @default("S1")
+  prodi          String // "Teknik Informatika" | "Sistem Informasi" | "Magister Sains Data"
+  angkatan       Int
+  tahunLulus     Int // ditampilkan ke publik
+  tahunAkademik  String // internal
+  semesterLulus  String // internal
+
+  @@unique([alumniId, jenjang])
+  @@index([alumniId])
+}
+
+model DatasetRepository {
+  id            String   @id @default(cuid())
+  judul         String
+  deskripsi     String
+  kategoriBidang String // "AI" | "BI" | "Data Science"
+  tahun         Int
+  driveUrl      String
+  kontributorId String
+  kontributor   User     @relation(fields: [kontributorId], references: [id], onDelete: Cascade)
+  createdAt     DateTime @default(now())
+
+  @@index([kategoriBidang])
+  @@index([createdAt])
+}
