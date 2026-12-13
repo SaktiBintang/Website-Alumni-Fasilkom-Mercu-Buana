@@ -1,6 +1,8 @@
 import { NextResponse } from 'next/server'
 import { queryAlumni, parseIntParam } from '@/lib/alumni'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET(req: Request) {
   const sp = new URL(req.url).searchParams
   const data = await queryAlumni({

@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getHomeStats } from '@/lib/stats'
 
-export const revalidate = 300
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   return NextResponse.json({ stats: await getHomeStats() })
