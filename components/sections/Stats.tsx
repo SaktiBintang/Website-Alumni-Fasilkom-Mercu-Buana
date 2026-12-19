@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Users, GraduationCap, Globe2, Building2 } from "lucide-react";
-import type { HomeStat } from "@/lib/stats";
+import { useHomeStats } from "@/lib/use-home-stats";
 
 const iconMap: Record<string, React.ReactNode> = {
   Users: <Users className="w-7 h-7" />,
@@ -51,19 +51,7 @@ function Counter({ targetValue }: { targetValue: number }) {
 }
 
 export function Stats() {
-  const [stats, setStats] = useState<HomeStat[] | null>(null);
-  const [failed, setFailed] = useState(false);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch("/api/stats")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then((d) => !cancelled && setStats(d.stats))
-      .catch(() => !cancelled && setFailed(true));
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const { stats, failed } = useHomeStats();
 
   return (
     <section id="statistik" className="relative -mt-8 sm:-mt-12 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

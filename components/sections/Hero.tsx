@@ -14,12 +14,16 @@ import {
   CheckCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { useHomeStats } from "@/lib/use-home-stats";
 
 interface HeroProps {
   onOpenJoinModal: () => void;
 }
 
 export function Hero({ onOpenJoinModal }: HeroProps) {
+  // Angka diambil dari sumber yang sama dengan kartu "Total Alumni Terdata"
+  const { stats } = useHomeStats();
+  const totalAlumni = stats?.find((s) => s.id === "alumni-total")?.value;
   // Stagger variants for entrance
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -190,8 +194,12 @@ export function Hero({ onOpenJoinModal }: HeroProps) {
                 <Users2 className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-sm font-extrabold text-slate-900 font-heading">5.850+</p>
-                <p className="text-[11px] text-slate-500 font-medium">Alumni Terhubung</p>
+                <p className="text-sm font-extrabold text-slate-900 font-heading">{totalAlumni === undefined ? (
+                  <span className="inline-block h-4 w-12 rounded bg-slate-200 animate-pulse align-middle" aria-label="Memuat" />
+                ) : (
+                  totalAlumni.toLocaleString("id-ID")
+                )}</p>
+                <p className="text-[11px] text-slate-500 font-medium">Alumni Terdata</p>
               </div>
             </motion.div>
 
