@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
-import { LogIn, LogOut, UserCircle } from "lucide-react";
+import { LogIn, LogOut, ShieldCheck, UserCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Menu,
@@ -25,7 +25,7 @@ import { cn } from "@/lib/utils";
 // Event global agar section lain (Hero, CTA) bisa membuka modal yang dimiliki Navbar.
 export const OPEN_JOIN_MODAL_EVENT = "open-join-modal";
 
-type SessionUser = { nim: string; nama: string } | null;
+type SessionUser = { nim: string; nama: string; role?: string } | null;
 
 const shortName = (n: string) => n.trim().split(/\s+/).slice(0, 2).join(" ");
 
@@ -173,6 +173,17 @@ export function Navbar() {
 
           {/* Right Action CTA Button */}
           <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
+            {sessionUser?.role === "ADMIN" && (
+              <Link
+                href="/admin"
+                className={cn(
+                  "shrink-0 whitespace-nowrap flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold transition-colors",
+                  pathname.startsWith("/admin") ? "bg-blue-700 text-white" : "bg-blue-50 text-blue-700 hover:bg-blue-100"
+                )}
+              >
+                <ShieldCheck className="w-4 h-4 shrink-0" /> Admin
+              </Link>
+            )}
             {sessionUser ? (
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
@@ -313,6 +324,11 @@ export function Navbar() {
                       <div className="space-y-2">
                         <p className="text-sm font-semibold text-slate-800 truncate">{sessionUser.nama}</p>
                         <p className="text-xs text-slate-400">NIM {sessionUser.nim}</p>
+                        {sessionUser.role === "ADMIN" && (
+                          <Link href="/admin" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 rounded-xl bg-blue-50 py-2.5 text-sm font-semibold text-blue-700">
+                            <ShieldCheck className="w-4 h-4" /> Admin
+                          </Link>
+                        )}
                         <Link href="/profil/edit" onClick={() => setMobileMenuOpen(false)} className="flex items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-sm font-medium text-slate-700">
                           <UserCircle className="w-4 h-4" /> Profil Saya
                         </Link>
