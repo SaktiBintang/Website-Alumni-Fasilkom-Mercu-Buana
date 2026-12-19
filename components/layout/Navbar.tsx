@@ -122,34 +122,17 @@ export function Navbar() {
             href={resolve("#beranda")}
             className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
           >
-            <div
-              className={cn(
-                "w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-all duration-300 shadow-md",
-                scrolled
-                  ? "bg-gradient-to-tr from-blue-700 to-sky-500 text-white"
-                  : "bg-white text-blue-700 shadow-blue-900/20"
-              )}
-            >
+            <div className="w-10 h-10 shrink-0 rounded-xl flex items-center justify-center shadow-md bg-gradient-to-tr from-blue-700 to-sky-500 text-white">
               <GraduationCap className="w-6 h-6 transform group-hover:rotate-12 transition-transform duration-300" />
             </div>
             <div className="flex flex-col whitespace-nowrap">
-              <span
-                className={cn(
-                  "font-heading font-bold text-xs leading-tight tracking-tight transition-colors duration-300",
-                  scrolled ? "text-slate-900" : "text-slate-900 drop-shadow-sm"
-                )}
-              >
+              <span className="font-heading font-bold text-xs leading-tight tracking-tight text-slate-900">
                 Ikatan Keluarga Alumni
               </span>
               <span className="font-heading font-extrabold text-xs leading-tight text-blue-600 tracking-tight">
                 Fakultas Ilmu Komputer
               </span>
-              <span
-                className={cn(
-                  "text-[10px] font-semibold tracking-wider uppercase transition-colors duration-300",
-                  scrolled ? "text-slate-500" : "text-slate-600"
-                )}
-              >
+              <span className="text-[10px] font-semibold tracking-wider uppercase text-slate-600">
                 Universitas Mercu Buana
               </span>
             </div>
