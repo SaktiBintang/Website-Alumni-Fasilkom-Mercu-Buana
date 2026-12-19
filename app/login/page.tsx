@@ -25,7 +25,7 @@ export default function LoginPage() {
         setError(data.error ?? "Login gagal.");
         return;
       }
-      router.push("/profil/edit");
+      router.push(data.hasProfile ? "/profil/edit" : "/");
       router.refresh();
     } catch {
       setError("Terjadi kesalahan jaringan.");

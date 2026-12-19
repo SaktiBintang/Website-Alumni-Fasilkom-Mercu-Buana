@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "next lint",
     "db:seed": "tsx prisma/seed-alumni.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "db:seed-admin": "tsx prisma/seed-admin.ts"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

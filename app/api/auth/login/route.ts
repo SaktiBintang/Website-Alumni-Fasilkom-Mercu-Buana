@@ -13,13 +13,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: 'NIM dan password wajib diisi.' }, { status: 400 })
   }
 
-  const user = await prisma.user.findUnique({ where: { nim } })
+  const user = await prisma.user.findUnique({ where: { nim }, include: { profile: { select: { id: true } } } })
   const valid = user ? await bcrypt.compare(password, user.passwordHash) : false
   if (!user || !valid) {
     return NextResponse.json({ error: 'NIM atau password salah.' }, { status: 401 })
   }
 
-  const res = NextResponse.json({ ok: true, isDefaultPassword: user.isDefaultPassword })
+  const res = NextResponse.json({ ok: true, isDefaultPassword: user.isDefaultPassword, role: user.role, hasProfile: !!user.profile })
   res.cookies.set(SESSION_COOKIE, createSessionToken(user.id), sessionCookieOptions())
   return res
 }
