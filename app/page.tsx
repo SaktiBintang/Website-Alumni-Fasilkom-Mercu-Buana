@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
-import { Navbar } from "@/components/layout/Navbar";
+import React from "react";
+import { Navbar, OPEN_JOIN_MODAL_EVENT } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Stats } from "@/components/sections/Stats";
@@ -13,19 +13,15 @@ import { FAQ } from "@/components/sections/FAQ";
 import { CTA } from "@/components/sections/CTA";
 import { InsightSummary } from "@/components/sections/InsightSummary";
 import { Contact } from "@/components/sections/Contact";
-import { JoinModal } from "@/components/ui/JoinModal";
 
 export default function Home() {
-  const [joinModalOpen, setJoinModalOpen] = useState(false);
-
-  const handleOpenJoinModal = () => {
-    setJoinModalOpen(true);
-  };
+  // Modal Gabung dimiliki Navbar (satu instance untuk semua halaman)
+  const handleOpenJoinModal = () => window.dispatchEvent(new Event(OPEN_JOIN_MODAL_EVENT));
 
   return (
     <div className="flex flex-col min-h-screen bg-slate-50">
       {/* Dynamic Navbar */}
-      <Navbar onOpenJoinModal={handleOpenJoinModal} />
+      <Navbar />
 
       {/* Main Single Page Sections */}
       <main className="flex-grow">
@@ -43,12 +39,6 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Reusable Join / Registration Modal with Radix Dialog */}
-      <JoinModal
-        open={joinModalOpen}
-        onOpenChange={setJoinModalOpen}
-      />
-    </div>
+`n    </div>
   );
 }

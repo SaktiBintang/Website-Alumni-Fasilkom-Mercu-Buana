@@ -19,11 +19,11 @@ import {
 } from "lucide-react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { Button } from "@/components/ui/Button";
+import { JoinModal } from "@/components/ui/JoinModal";
 import { cn } from "@/lib/utils";
 
-interface NavbarProps {
-  onOpenJoinModal?: () => void;
-}
+// Event global agar section lain (Hero, CTA) bisa membuka modal yang dimiliki Navbar.
+export const OPEN_JOIN_MODAL_EVENT = "open-join-modal";
 
 type SessionUser = { nim: string; nama: string } | null;
 
@@ -41,8 +41,15 @@ const navLinks = [
   { name: "Kontak", href: "#kontak" },
 ];
 
-export function Navbar({ onOpenJoinModal }: NavbarProps) {
+export function Navbar() {
   const pathname = usePathname();
+  const [joinOpen, setJoinOpen] = useState(false);
+  const openJoin = () => setJoinOpen(true);
+
+  useEffect(() => {
+    window.addEventListener(OPEN_JOIN_MODAL_EVENT, openJoin);
+    return () => window.removeEventListener(OPEN_JOIN_MODAL_EVENT, openJoin);
+  }, []);
   const router = useRouter();
   const [sessionUser, setSessionUser] = useState<SessionUser>(null);
   const resolve = (href: string) => (href.startsWith("#") && pathname !== "/" ? `/${href}` : href);
@@ -109,15 +116,15 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
             : "bg-transparent py-5"
         )}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="max-w-[90rem] mx-auto px-4 sm:px-6 xl:px-6 2xl:px-8 flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link
             href={resolve("#beranda")}
-            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
+            className="flex items-center gap-2.5 shrink-0 whitespace-nowrap group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-xl"
           >
             <div
               className={cn(
-                "w-10 h-10 rounded-xl flex items-center justify-center transition-all duration-300 shadow-md",
+                "w-10 h-10 shrink-0 rounded-xl flex items-center justify-center transition-all duration-300 shadow-md",
                 scrolled
                   ? "bg-gradient-to-tr from-blue-700 to-sky-500 text-white"
                   : "bg-white text-blue-700 shadow-blue-900/20"
@@ -125,21 +132,21 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
             >
               <GraduationCap className="w-6 h-6 transform group-hover:rotate-12 transition-transform duration-300" />
             </div>
-            <div className="flex flex-col">
+            <div className="flex flex-col whitespace-nowrap">
               <span
                 className={cn(
-                  "font-heading font-bold text-xs sm:text-sm leading-tight tracking-tight transition-colors duration-300",
+                  "font-heading font-bold text-xs leading-tight tracking-tight transition-colors duration-300",
                   scrolled ? "text-slate-900" : "text-slate-900 drop-shadow-sm"
                 )}
               >
                 Ikatan Keluarga Alumni
               </span>
-              <span className="font-heading font-extrabold text-xs sm:text-sm leading-tight text-blue-600 tracking-tight">
+              <span className="font-heading font-extrabold text-xs leading-tight text-blue-600 tracking-tight">
                 Fakultas Ilmu Komputer
               </span>
               <span
                 className={cn(
-                  "text-[9px] sm:text-[10px] font-semibold tracking-wider uppercase transition-colors duration-300",
+                  "text-[10px] font-semibold tracking-wider uppercase transition-colors duration-300",
                   scrolled ? "text-slate-500" : "text-slate-600"
                 )}
               >
@@ -149,7 +156,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
           </Link>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <nav className="hidden xl:flex items-center gap-0.5 2xl:gap-1.5 shrink-0">
             {navLinks.map((link) => {
               const isActive =
                 link.href.startsWith("/") && !link.href.startsWith("/#")
@@ -160,7 +167,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                   key={link.name}
                   href={resolve(link.href)}
                   className={cn(
-                    "px-2.5 xl:px-3.5 py-2 text-sm font-medium rounded-xl transition-all duration-200 relative",
+                    "shrink-0 whitespace-nowrap px-2 2xl:px-3 py-2 text-sm font-medium rounded-xl transition-all duration-200 relative",
                     isActive
                       ? "text-blue-600 font-semibold bg-blue-50/80"
                       : scrolled
@@ -172,7 +179,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                   {isActive && (
                     <motion.div
                       layoutId="activeNavIndicator"
-                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-blue-600 rounded-full"
+                      className="absolute bottom-0 left-2 right-2 h-0.5 bg-blue-600 rounded-full"
                       transition={{ type: "spring", stiffness: 350, damping: 30 }}
                     />
                   )}
@@ -182,11 +189,11 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
           </nav>
 
           {/* Right Action CTA Button */}
-          <div className="hidden sm:flex items-center gap-3">
+          <div className="hidden sm:flex items-center gap-2 shrink-0 whitespace-nowrap">
             {sessionUser ? (
               <DropdownMenu.Root>
                 <DropdownMenu.Trigger asChild>
-                  <button className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
+                  <button className="shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500">
                     <UserCircle className="w-5 h-5 text-blue-600" />
                     <span className="max-w-[140px] truncate">{shortName(sessionUser.nama)}</span>
                   </button>
@@ -206,17 +213,17 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                 </DropdownMenu.Portal>
               </DropdownMenu.Root>
             ) : (
-              <Link href="/login" className="flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-4 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
-                <LogIn className="w-4 h-4" /> Login Alumni
+              <Link href="/login" className="shrink-0 whitespace-nowrap flex items-center gap-2 rounded-xl border border-blue-200 bg-white px-3.5 py-2 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+                <LogIn className="w-4 h-4 shrink-0" /> Login Alumni
               </Link>
             )}
-            {onOpenJoinModal && !sessionUser && (
+            {!sessionUser && (
             <Button
               variant="primary"
               size="md"
               icon={<UserPlus className="w-4 h-4" />}
-              onClick={onOpenJoinModal}
-              className="shadow-blue-500/25"
+              onClick={openJoin}
+              className="shrink-0 whitespace-nowrap !px-4 shadow-blue-500/25"
             >
               Gabung Sekarang
             </Button>
@@ -224,7 +231,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
           </div>
 
           {/* Mobile Menu Trigger button */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -253,7 +260,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.2 }}
-                  className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 lg:hidden"
+                  className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 xl:hidden"
                 />
               </Dialog.Overlay>
 
@@ -335,7 +342,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                         <LogIn className="w-4 h-4" /> Login Alumni
                       </Link>
                     )}
-                    {onOpenJoinModal && !sessionUser && (
+                    {!sessionUser && (
                     <Button
                       variant="primary"
                       size="lg"
@@ -343,7 +350,7 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
                       icon={<UserPlus className="w-5 h-5" />}
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        onOpenJoinModal?.();
+                        openJoin();
                       }}
                     >
                       Gabung Sekarang
@@ -362,6 +369,9 @@ export function Navbar({ onOpenJoinModal }: NavbarProps) {
           )}
         </AnimatePresence>
       </Dialog.Root>
+
+      {/* Satu-satunya instance modal Gabung, tersedia di semua halaman */}
+      <JoinModal open={joinOpen} onOpenChange={setJoinOpen} />
     </>
   );
 }
